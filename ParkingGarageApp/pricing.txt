@@ -1,0 +1,6 @@
+﻿# This is a comment, it is ignored
+# Format: VehicleType,PricePerHour
+# Use a dot (.) for decimals
+
+Car,25
+MC,15

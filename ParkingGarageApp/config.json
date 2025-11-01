@@ -1,0 +1,11 @@
+{
+    "TotalSpots": 100,
+    "VehicleSizes": {
+        "Car": 100,
+        "MC": 50
+    },
+    "Pricing": {
+        "Car": 20,
+        "MC": 10
+    }
+}

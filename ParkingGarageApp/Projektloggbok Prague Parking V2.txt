@@ -1,0 +1,100 @@
+Projektloggbok: Prague Parking V2
+Projektstart: 2025-10-26
+
+📅 Dag 1: 26 Oktober 2025 - Planering och Grundstruktur (OOP)
+Arbetade timmar: 6
+
+Vad jag gjorde:
+
+Noggrant läst igenom hela uppgiftsbeskrivningen och brutit ner kraven.
+
+Skapat en ny "Blank Solution" i Visual Studio.
+
+Skapat huvudprojektet ParkingGarageApp (Console App).
+
+Definierat den grundläggande OOP-strukturen. Skapade de fem obligatoriska klasserna: Vehicle (som en abstrakt basklass), Car, MC, ParkingSpot och ParkingGarage.
+
+Implementerade arvet (Car : Vehicle och MC : Vehicle).
+
+Skapade IVehicle-interfacet och VehicleType-enumet.
+
+Påbörjade logiken i ParkingGarage-klassen, skapade en List<ParkingSpot> och skrev "skelett-metoder" för ParkVehicle och RemoveVehicle.
+
+Dagens utmaning: Största funderingen var hur jag bäst skulle hantera kravet "antal fordon per P-plats" på ett flexibelt sätt. Om jag hårdkodar "2 MC per plats" blir det svårt att lägga till bussar senare.
+
+📅 Dag 2: 27 Oktober 2025 - Implementera Kärnlogik (Storlek & Config)
+Arbetade timmar: 7
+
+Vad jag gjorde:
+
+Bestämde mig för att lösa gårdagens utmaning med ett "storlekssystem". Jag definierade att en ParkingSpot har en Capacity på 100.
+
+Skapade konfigurationsfilen config.json.
+
+I config.json, lade jag in VehicleSizes där Car: 100 och MC: 50. Detta uppfyller kravet (2 MC per plats) samtidigt som det är flexibelt för framtiden.
+
+Lade till TotalSpots och start-Pricing i config.json.
+
+Skapade MyFiles-klassen för att läsa in JSON.
+
+Uppdaterade ParkingGarage-konstruktorn så att den nu skapar garaget baserat på config.json-filen.
+
+Implementerade den nya logiken i ParkingSpot.CanPark() (som nu kollar CurrentSize + vehicleSize <= Capacity) och ParkingGarage.FindAvailableSpot().
+
+Dagens utmaning: Det var en del att hålla reda på att skicka med VehicleSizes-mappningen från ParkingGarage ner till varje ParkingSpot-objekt, men det löste sig och känns som en robust lösning.
+
+📅 Dag 3: 28 Oktober 2025 - Data-lagring, UI och Prisfil
+Arbetade timmar: 8
+
+Vad jag gjorde:
+
+Implementerade spara/ladda-funktionaliteten. Program.cs försöker nu ladda parkingData.json vid start. SaveStateAsync anropas nu vid "Exit" och efter varje lyckad parkering/hämtning.
+
+Byggde ut Program.cs med en fullständig menystruktur (huvud-loopen while(true)).
+
+Installerade Spectre.Console.
+
+Byggde DisplayParkingMap-metoden som ritar ut en Table med status ("Available", "Partially Occupied", "Full") och beläggning (50/100).
+
+Implementerade pricing.txt-inläsningen i MyFiles.cs (ignorerar #-kommentarer).
+
+Lade till menyvalet "Reload Pricing" och fick det att anropa garage.UpdatePricing().
+
+Testade avgiftsberäkningen (CalculateParkingFee) och lade till logiken för "10 minuter gratis".
+
+Lade till Console.OutputEncoding = System.Text.Encoding.UTF8; för att fixa emojis i menyn.
+
+Dagens utmaning: Stötte på en bugg där programmet kraschade om parkingData.json inte fanns. Jag var tvungen att skriva om min try-catch-logik i Program.cs för att specifikt fånga FileNotFoundException och hantera det genom att "seeda" garaget med 20 testfordon.
+
+📅 Dag 4: 29 Oktober 2025 - Refaktorering & Enhetstester
+Arbetade timmar: 6
+
+Vad jag gjorde:
+
+Fokuserade på att uppfylla de tekniska projektkraven.
+
+Skapade ett nytt Class Library-projekt: DataAccessLayer.
+
+Flyttade MyFiles.cs och enums-mappen till DataAccessLayer-projektet.
+
+Detta skapade en massa fel. Jag löste dem genom att lägga till en "Project Reference" från ParkingGarageApp till DataAccessLayer och fixade alla using-satser.
+
+Skapade ett nytt MSTest Test Project: ParkingGarage.Tests.
+
+Lade till referenser från testprojektet till de andra två projekten.
+
+Stötte på ett namespace-konfliktfel (ParkingGarage användes som både typ och namespace). Löste det med en using Garage = ...-alias i testfilen.
+
+Skrev två enhetstester:
+
+RemoveVehicle_ParkedFor9Minutes_FeeIsZero: Testar att 10-minutersregeln fungerar.
+
+ParkVehicle_TwoMotorcycles_FitInOneSpot: Testar att storlekslogiken fungerar och att 2 MC kan parkera på 1 plats.
+
+Körde Test -> Run All Tests. Båda testerna blev gröna.
+
+Gjorde en sista "Build Solution" för att säkerställa att allt kompilerar.
+
+Dagens utmaning: Att flytta filerna till ett separat projekt var krångligare än jag trodde. Att fixa alla using-satser och referenser tog lite tid, men nu är projektstrukturen korrekt enligt uppgiften. Test-projektet var också nytt, men att få testerna att bli gröna kändes bra.
+
+Status: Projektet är färdigställt och uppfyller alla krav. Redo för GitHub-push och inlämning.
