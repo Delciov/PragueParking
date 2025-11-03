@@ -98,3 +98,54 @@ Gjorde en sista "Build Solution" för att säkerställa att allt kompilerar.
 Dagens utmaning: Att flytta filerna till ett separat projekt var krångligare än jag trodde. Att fixa alla using-satser och referenser tog lite tid, men nu är projektstrukturen korrekt enligt uppgiften. Test-projektet var också nytt, men att få testerna att bli gröna kändes bra.
 
 Status: Projektet är färdigställt och uppfyller alla krav. Redo för GitHub-push och inlämning.
+
+Dag 5: 3 November 2025 - Nya Funktioner (Flytta Fordon & Kompakt Vykort)
+Arbetade timmar: 4
+
+Vad jag gjorde: Dagens arbete fokuserade på att lägga till två nya funktioner baserade på ny feedback:
+
+Implementerade "Flytta Fordon"-logik:
+
+Skapade en ny publik metod MoveVehicle(string licensePlate, int newSpotId) i ParkingGarage.cs.
+
+Metoden innehåller robust felhantering för att säkerställa att flytten är giltig:
+
+Den kontrollerar att fordonet existerar.
+
+Den kontrollerar att den nya P-platsen existerar.
+
+Den kontrollerar att man inte försöker flytta fordonet till samma plats som det redan står på.
+
+Den återanvänder newSpot.CanPark()-logiken för att säkerställa att fordonet faktiskt får plats på den nya platsen (t.ex. hindrar flytt av en bil till en plats där en MC redan står).
+
+Själva flytten utförs genom att anropa currentSpot.RemoveVehicle() och sedan newSpot.ParkVehicle().
+
+Lade till "Flytta Fordon" i Menyn:
+
+Lade till ett nytt menyval i Program.cs: "🚚 Move Vehicle".
+
+Skapade ett nytt case-block i switch-satsen.
+
+Detta block frågar användaren efter registreringsnummer och ny P-plats (newSpotId).
+
+Det anropar garage.MoveVehicle() inuti ett try-catch-block för att snyggt visa eventuella fel (t.ex. "Vehicle not found" eller "Spot is full") för användaren.
+
+Anropar SaveStateAsync() efter en lyckad flytt.
+
+Skapade en Kompakt Översiktskarta:
+
+Skapade en helt ny metod: DisplayCompactMap(ParkingGarage garage) i Program.cs.
+
+Metoden bygger en 10x10-rutnätsvy (baserat på 100 platser) med StringBuilder.
+
+Den använder färgkodade tecken för att visa status:
+
+[green]·[/] för ledig (Available)
+
+[yellow]M[/] för delvis upptagen (Partially Occupied, t.ex. en MC)
+
+[red]F[/] för full (Full)
+
+Kallade på denna nya DisplayCompactMap() i huvud-loopen så att den ritas ut ovanför den detaljerade tabellen vid varje uppdatering.
+
+Dagens utmaning: Den största utmaningen var att se till att MoveVehicle-logiken var "idiotsäker" och fångade alla kantfall, som att försöka flytta till en plats som inte finns eller en plats som redan är full. Att återanvända CanPark()-metoden var nyckeln till att lösa det effektivt.
